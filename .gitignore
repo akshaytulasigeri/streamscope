@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Local data and secrets: never commit these
+data/
+*.jsonl
+*.csv
+.env
+*.token
+.databricks/
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+ROADMAP.md
