@@ -38,7 +38,7 @@ platforms I have worked on.
 |---|---|---|
 | 0 | Free Edition feature checks (`docs/free_edition_checks.md`) | [Y] |
 | 1 | Catalog, schemas, Volumes; synthetic data generator + tests | [Y] |
-| 2 | Bronze: Auto Loader with schema evolution; COPY INTO reference data | [ ] |
+| 2 | Bronze: Auto Loader with schema evolution; COPY INTO reference data | [Y] |
 | 3 | Silver: expectations, de-dup, quarantine, SCD Type 2 | [ ] |
 | 4 | Gold star schema, MERGE upserts, stateful join, replay drill | [ ] |
 | 5 | Performance benchmark (partitioning vs Z-order vs liquid clustering) | [ ] |
