@@ -39,7 +39,7 @@ platforms I have worked on.
 | 0 | Free Edition feature checks (`docs/free_edition_checks.md`) | [Y] |
 | 1 | Catalog, schemas, Volumes; synthetic data generator + tests | [Y] |
 | 2 | Bronze: Auto Loader with schema evolution; COPY INTO reference data | [Y] |
-| 3 | Silver: expectations, de-dup, quarantine, SCD Type 2 | [ ] |
+| 3 | Silver: expectations, de-dup, quarantine, SCD Type 2 | [Y] |
 | 4 | Gold star schema, MERGE upserts, stateful join, replay drill | [ ] |
 | 5 | Performance benchmark (partitioning vs Z-order vs liquid clustering) | [ ] |
 | 6 | Governance: grants, column mask, row filter, lineage; sharing (if available) | [ ] |
@@ -84,6 +84,7 @@ raw files.
 
 ## Results
 _To be filled with measured numbers only._ See `docs/benchmarks.md`.
+Phase 3: 10,000 quarantined rows out of 1,020,000 raw viewing events
 
 ## Not built / not available
 _List anything skipped or unavailable on Free Edition here, with the reason._
