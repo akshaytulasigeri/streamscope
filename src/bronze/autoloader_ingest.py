@@ -11,7 +11,7 @@
 # COMMAND ----------
 import sys
 
-sys.path.append("/Workspace/Users/<you>/streamscope")   # adjust to your Git folder
+sys.path.append("/Workspace/Users/akshayt55555@gmail.com/streamscope")   # adjust to your Git folder
 from pyspark.sql import functions as F
 
 from src.common import config as cfg
