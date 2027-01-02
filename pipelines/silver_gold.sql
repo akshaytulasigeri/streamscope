@@ -14,12 +14,12 @@ CREATE OR REFRESH STREAMING TABLE streamscope.silver.viewing_events_clean (
 
 CREATE FLOW viewing_events_flow AS AUTO CDC INTO streamscope.silver.viewing_events_clean
 FROM (
-  SELECT *, to_timestamp(event_ts) AS event_ts_parsed
+  SELECT * EXCEPT (event_ts), to_timestamp(event_ts) AS event_ts
   FROM STREAM(streamscope.bronze.viewing_events)
 )
 KEYS (event_id)
 SEQUENCE BY _ingest_ts
-COLUMNS * EXCEPT (_source_file, event_ts)
+COLUMNS * EXCEPT (_source_file)
 STORED AS SCD TYPE 1;
 -- TODO(you): rename event_ts_parsed -> event_ts and derive event_date in a following step.
 
@@ -85,11 +85,11 @@ SELECT
   content_id,
   channel_id,
   region,
-  CAST(event_ts_parsed AS DATE) AS event_date,
-  COUNT(*)           AS events,
-  SUM(watch_seconds) AS watch_seconds
+  CAST(event_ts AS DATE) AS event_date,
+  COUNT(*)               AS events,
+  SUM(watch_seconds)     AS watch_seconds
 FROM streamscope.silver.viewing_events_clean
-GROUP BY subscriber_id, content_id, channel_id, region, CAST(event_ts_parsed AS DATE);
+GROUP BY subscriber_id, content_id, channel_id, region, CAST(event_ts AS DATE);
 
 CREATE OR REFRESH MATERIALIZED VIEW streamscope.gold.fact_ad_impression AS
 SELECT
