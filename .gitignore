@@ -17,3 +17,5 @@ data/
 .DS_Store
 
 ROADMAP.md
+setup_catalog.ps1
+run_generate_data.ps1
